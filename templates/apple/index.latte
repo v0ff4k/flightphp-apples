@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <title>Яблоки</title>
+    <link href="/assets/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="container mt-4">
+    <h1>Управление яблоками</h1>
+
+    {if $error}
+        <div class="alert alert-danger">{$error}</div>
+    {/if}
+
+    <form method="get" action="{$urls['generate']}" class="mb-4">
+        <label>Количество:
+            <input type="number" name="count" min="1" max="20" value="5" style="width:80px;">
+        </label>
+        <button type="submit" class="btn btn-primary">Сгенерировать</button>
+    </form>
+
+    <table class="table table-bordered">
+        <thead><tr>
+            <th>Цвет</th>
+            <th>Состояние</th>
+            <th>Съедено, %</th>
+            <th>Действия</th>
+        </tr></thead>
+        <tbody>
+        {foreach $apples as $apple}{block |spaceless}
+            {var $status = '—'}
+            {if $apple->getStatus() == 'on_tree'} {var $status = 'Висит на дереве'}
+            {elseif $apple->getStatus() == 'on_ground'} {var $status = 'Упало'}
+            {elseif $apple->getStatus() == 'rotten'} {var $status = 'Гнилое'} {/if}
+            <tr>
+                <td>{$apple->color}<small class="float-end link-secondary" title="id">#{$apple->id}</small></td>
+                <td>{$status}</td>
+                <td>{$apple->eaten_percent|number:2}</td>
+                <td>
+                    {if $apple->getStatus() == 'on_tree'}
+                        <a href="{$urls['fall']($apple->id)}" class="btn btn-warning btn-sm">Уронить</a>
+                    {/if}
+                    {if $apple->getStatus() == 'on_ground'}
+                        <form method="get" action="{$urls['eat']($apple->id)}" style="display:inline;">
+                            <input type="hidden" name="id" value="{$apple->id}">
+                            <input type="number" name="percent" min="1" max="{100 - $apple->eaten_percent}" value="10" style="width:60px;">
+                            <button type="submit" class="btn btn-success btn-sm">Съесть</button>
+                        </form>
+                    {/if}
+                </td>
+            </tr>
+            {/block}
+        {/foreach}
+        </tbody>
+    </table>
+
+    <script src="/assets/js/jquery-3.7.1.min.js"></script>
+    <script src="/assets/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

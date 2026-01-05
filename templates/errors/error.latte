@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <title>ERROR{$code}</title>
+    <link href="/assets/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="container mt-4">
+
+{if $code}
+    <div class="alert alert-warning">{$code}</div>
+{/if}
+{if $message}
+    <div class="alert alert-danger">{$message}</div>
+{/if}
+{if $trace}
+    <div class="alert alert-info"><pre>{$trace}</pre></div>
+{/if}
+
+    <script src="/assets/js/jquery-3.7.1.min.js"></script>
+    <script src="/assets/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
